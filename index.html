@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VDutra Odontologia | Dra. Bianca Dutra · Dentista em Franca/SP</title>
+  <meta name="description" content="Volte a sorrir sem medo e sem dor. Implantes guiados, estética do sorriso, ortodontia e atendimento humanizado em Franca/SP com a Dra. Bianca Dutra.">
+  <link rel="icon" href="images/favicon.png" sizes="32x32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       VDUTRA ODONTOLOGIA · versão moderna
+       Paleta original: roxo #56087E / #2C0341 · ciano #00B4C5 / #92FAFF
+       ============================================================ */
+    :root {
+      --purple-950: #180224;
+      --purple-900: #2C0341;
+      --purple-700: #56087E;
+      --purple-500: #7E1CAE;
+      --lilac-200: #E6D3F3;
+      --lilac-100: #F3EAF9;
+      --lilac-50:  #FAF6FD;
+      --cyan:      #00B4C5;
+      --cyan-dark: #0093A2;
+      --cyan-200:  #92FAFF;
+      --cyan-50:   #E0F9FB;
+      --wa:        #25D366;
+
+      --ink:   #1C0F26;
+      --muted: #5F5668;
+      --soft:  #9A91A3;
+      --line:  rgba(86, 8, 126, .10);
+
+      --sans:  'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+
+      --r-sm: 12px;
+      --r-md: 20px;
+      --r-lg: 32px;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --shadow: 0 30px 60px -20px rgba(44, 3, 65, .25);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+    .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--purple-700);
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: var(--cyan); }
+    .eyebrow.light { color: var(--cyan-200); }
+
+    .h2 {
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      line-height: 1.05; letter-spacing: -0.035em; font-weight: 700;
+      color: var(--purple-900);
+      margin-top: 1rem;
+    }
+    .h2 .serif { color: var(--purple-700); font-size: 1.08em; }
+    .lead { font-size: 1.08rem; color: var(--muted); max-width: 56ch; margin-top: 1.1rem; }
+
+    section { position: relative; }
+    .pad { padding-block: clamp(5rem, 10vw, 8.5rem); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      height: 54px; padding: 0 1.6rem; border-radius: 999px; border: 0; cursor: pointer;
+      font-weight: 700; font-size: .98rem; letter-spacing: -.01em;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .3s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--purple-700); color: #fff; box-shadow: 0 12px 30px -10px rgba(86, 8, 126, .6); }
+    .btn-primary:hover { background: var(--purple-900); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--purple-900); box-shadow: inset 0 0 0 1.5px var(--lilac-200); }
+    .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--purple-700); }
+    .btn-wa { background: var(--wa); color: #06331a; box-shadow: 0 12px 30px -10px rgba(37, 211, 102, .7); }
+    .btn-wa:hover { transform: translateY(-2px); background: #2fe073; }
+    .btn-white { background: #fff; color: var(--purple-900); }
+    .btn-white:hover { background: var(--cyan-200); transform: translateY(-2px); }
+    .btn .arrow {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .16); margin-right: -.9rem; transition: transform .4s var(--ease);
+    }
+    .btn:hover .arrow { transform: translateX(3px) rotate(-45deg); }
+    .btn-ghost .arrow { background: var(--lilac-100); }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: fixed; top: 16px; left: 0; right: 0; z-index: 50;
+      transition: transform .5s var(--ease);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      height: 68px; padding: 0 .6rem 0 1.4rem;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 999px;
+      box-shadow: 0 10px 40px -15px rgba(44, 3, 65, .25);
+    }
+    .nav-logo img { height: 38px; width: auto; }
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links a {
+      display: block; padding: .55rem .95rem; border-radius: 999px;
+      font-size: .9rem; font-weight: 600; color: var(--muted); transition: background .3s, color .3s;
+    }
+    .nav-links a:hover { background: var(--lilac-100); color: var(--purple-700); }
+    .nav .btn { height: 50px; font-size: .9rem; }
+    .menu-btn { display: none; width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--purple-700); color: #fff; cursor: pointer; place-items: center; }
+    .mobile-panel {
+      display: none; margin-top: .6rem; padding: 1rem; border-radius: var(--r-md);
+      background: rgba(255, 255, 255, .96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .mobile-panel a { display: block; padding: .85rem 1rem; font-weight: 700; border-radius: var(--r-sm); color: var(--purple-900); }
+    .mobile-panel a:hover { background: var(--lilac-100); }
+    .mobile-panel .btn { width: 100%; margin-top: .5rem; }
+    .nav.open .mobile-panel { display: block; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 140px 0 0;
+      background:
+        radial-gradient(60% 50% at 85% 10%, rgba(0, 180, 197, .10), transparent 70%),
+        radial-gradient(50% 60% at 0% 100%, rgba(126, 28, 174, .08), transparent 70%),
+        var(--lilac-50);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(2rem, 5vw, 5rem); align-items: end;
+    }
+    .hero-copy { padding-bottom: clamp(3rem, 7vw, 6rem); }
+    .chip {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .4rem .9rem .4rem .45rem; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line);
+      font-size: .82rem; font-weight: 600; color: var(--muted);
+      box-shadow: 0 6px 20px -10px rgba(44, 3, 65, .2);
+    }
+    .chip-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--cyan-50); color: var(--cyan-dark); display: grid; place-items: center; }
+    .hero h1 {
+      margin-top: 1.6rem;
+      font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+      line-height: .98; letter-spacing: -0.045em; font-weight: 800;
+      color: var(--purple-900);
+    }
+    .hero h1 .serif { font-weight: 400; color: var(--purple-700); font-size: 1.1em; letter-spacing: -0.02em; }
+    .hero h1 .cy { color: var(--cyan); }
+    .hero p.sub { margin-top: 1.6rem; font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); max-width: 50ch; }
+    .hero p.sub strong { color: var(--ink); font-weight: 700; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 2.4rem; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 600; color: var(--purple-900); }
+    .hero-trust svg { color: var(--cyan); flex-shrink: 0; }
+
+    .hero-visual { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-height: 560px; }
+    .hero-panel {
+      position: absolute; inset: 40px 0 0 0;
+      border-radius: 280px 280px 0 0;
+      background:
+        radial-gradient(60% 45% at 75% 18%, rgba(0, 180, 197, .35), transparent 70%),
+        radial-gradient(70% 50% at 15% 90%, rgba(126, 28, 174, .22), transparent 70%),
+        linear-gradient(170deg, #F1E5FA 0%, #E4D2F2 50%, #D3F3F6 100%);
+      border: 1px solid rgba(255, 255, 255, .9);
+      overflow: hidden;
+    }
+    .hero-panel::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(86, 8, 126, .16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, #000, transparent 75%);
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%);
+    }
+    .hero-panel::after {
+      content: ''; position: absolute; left: 50%; top: 18%; width: 78%; aspect-ratio: 1; transform: translateX(-50%);
+      border-radius: 50%; border: 1.5px solid rgba(86, 8, 126, .14);
+    }
+    .hero-photo {
+      position: relative; z-index: 2; width: min(100%, 470px); height: auto;
+      filter: drop-shadow(0 30px 40px rgba(24, 2, 36, .35));
+    }
+    .float {
+      position: absolute; z-index: 3;
+      display: flex; align-items: center; gap: .75rem;
+      padding: .8rem 1.1rem .8rem .8rem; border-radius: 18px;
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 40px -18px rgba(24, 2, 36, .45);
+      animation: bob 6s ease-in-out infinite;
+    }
+    .float strong { display: block; font-size: .95rem; line-height: 1.2; color: var(--purple-900); }
+    .float small { font-size: .76rem; color: var(--muted); font-weight: 600; }
+    .float-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+    .float-1 { left: -6%; top: 38%; }
+    .float-1 .float-ic { background: var(--lilac-100); color: var(--purple-700); }
+    .float-2 { right: -4%; bottom: 14%; animation-delay: -3s; }
+    .float-2 .float-ic { background: var(--cyan-50); color: var(--cyan-dark); }
+    .stars { color: #F5B400; letter-spacing: 1px; font-size: .8rem; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ---------- Stats ---------- */
+    .stats { background: var(--purple-950); color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 2.6rem 1.5rem; border-left: 1px solid rgba(255, 255, 255, .08); }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat b { display: block; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .stat b em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cyan-200); }
+    .stat span { display: block; margin-top: .6rem; font-size: .88rem; color: #BBA9C9; font-weight: 500; }
+
+    /* ---------- Marquee ---------- */
+    .marquee { overflow: hidden; border-bottom: 1px solid var(--line); background: #fff; }
+    .marquee-track { display: flex; width: max-content; animation: scroll 40s linear infinite; }
+    .marquee-track span {
+      display: inline-flex; align-items: center; gap: 2.5rem; padding: 1.4rem 1.25rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -0.03em; color: var(--purple-900); white-space: nowrap;
+    }
+    .marquee-track span:nth-child(even) { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--purple-700); }
+    .marquee-track span::after { content: '✦'; color: var(--cyan); font-size: .7em; font-style: normal; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ---------- Pain ---------- */
+    .pain-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+    .pain-sticky { position: sticky; top: 120px; }
+    .pain-photo { margin-top: 2.5rem; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3.4; position: relative; }
+    .pain-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .pain-photo figcaption {
+      position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: 1rem 1.2rem; border-radius: 16px;
+      background: rgba(24, 2, 36, .55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: .92rem; font-weight: 500;
+    }
+    .pain-list { list-style: none; border-top: 1px solid var(--line); }
+    .pain-item { display: grid; grid-template-columns: 70px 1fr; gap: 1.5rem; padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
+    .pain-num { font-family: var(--serif); font-style: italic; font-size: 2.6rem; line-height: 1; color: var(--cyan); }
+    .pain-item h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.03em; color: var(--purple-900); line-height: 1.2; }
+    .pain-item p { margin-top: .7rem; color: var(--muted); max-width: 52ch; }
+    .solution {
+      margin-top: 3rem; padding: 2.4rem; border-radius: var(--r-lg);
+      background: linear-gradient(135deg, var(--purple-900), var(--purple-700));
+      color: #fff; position: relative; overflow: hidden;
+    }
+    .solution::after { content: ''; position: absolute; width: 320px; height: 320px; right: -110px; top: -140px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 180, 197, .5), transparent 70%); }
+    .solution h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; line-height: 1.2; position: relative; z-index: 1; }
+    .solution h3 .serif { color: var(--cyan-200); }
+    .solution p { margin-top: .8rem; color: #DCCBE8; position: relative; z-index: 1; max-width: 50ch; }
+    .solution .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 1.8rem; position: relative; z-index: 1; }
+    .solution .tags span { padding: .4rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .15); font-size: .84rem; font-weight: 600; color: var(--cyan-200); }
+    .solution .btn { position: relative; z-index: 1; }
+
+    /* ---------- Services Bento ---------- */
+    .services { background: var(--lilac-50); }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .bento {
+      display: grid; gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-areas:
+        "imp est est"
+        "imp orto cir"
+        "prev fam fam";
+    }
+    .card {
+      position: relative; overflow: hidden; border-radius: var(--r-lg);
+      background: #fff; border: 1px solid var(--line);
+      padding: 2rem; display: flex; flex-direction: column; min-height: 260px;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+    .card-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--lilac-100); color: var(--purple-700); transition: background .3s, color .3s; }
+    .card:hover .card-ic { background: var(--purple-700); color: #fff; }
+    .card h3 { margin-top: auto; padding-top: 2rem; font-size: 1.45rem; letter-spacing: -0.03em; color: var(--purple-900); line-height: 1.15; }
+    .card p { margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+    .card-link { margin-top: 1.2rem; display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: .9rem; color: var(--purple-700); transition: gap .3s var(--ease), color .3s; }
+    .card:hover .card-link { gap: .8rem; color: var(--cyan-dark); }
+
+    .card-imp { grid-area: imp; color: #fff; border: 0; min-height: 560px; justify-content: flex-end; }
+    .card-imp > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .card-imp:hover img { transform: scale(1.04); }
+    .card-imp::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(44, 3, 65, .1) 0%, rgba(44, 3, 65, .1) 22%, rgba(30, 2, 45, .85) 45%, rgba(24, 2, 36, .97) 60%); }
+    .card-imp > :not(img) { position: relative; z-index: 2; }
+    .card-imp h3 { color: #fff; font-size: 2rem; }
+    .card-imp p { color: #E3D5EE; }
+    .card-imp .card-link { color: var(--cyan-200); }
+    .card-imp .badge { align-self: flex-start; margin-bottom: auto; padding: .4rem .85rem; border-radius: 999px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+    .card-split { flex-direction: row; padding: 0; }
+    .card-split .txt { padding: 2rem; display: flex; flex-direction: column; flex: 1; }
+    .card-split .pic { flex: 0 0 46%; position: relative; }
+    .card-split .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card-est { grid-area: est; }
+    .card-orto { grid-area: orto; }
+    .card-cir { grid-area: cir; }
+    .card-prev { grid-area: prev; background: var(--cyan-50); border-color: transparent; }
+    .card-prev .card-ic { background: #fff; color: var(--cyan-dark); }
+    .card-fam { grid-area: fam; }
+
+    /* ---------- Before / After ---------- */
+    .ba-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .ba-tabs { display: flex; flex-direction: column; gap: .5rem; margin-top: 2.2rem; }
+    .ba-tab {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 1.3rem; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff;
+      font-weight: 700; font-size: 1.02rem; color: var(--muted); cursor: pointer; text-align: left;
+      transition: all .35s var(--ease);
+    }
+    .ba-tab small { display: block; font-weight: 500; font-size: .82rem; color: var(--soft); margin-top: .15rem; }
+    .ba-tab .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--lilac-100); color: var(--purple-700); flex-shrink: 0; transition: all .35s var(--ease); }
+    .ba-tab:hover { border-color: var(--lilac-200); }
+    .ba-tab.active { background: var(--purple-900); border-color: var(--purple-900); color: #fff; }
+    .ba-tab.active small { color: #BBA9C9; }
+    .ba-tab.active .dot { background: var(--cyan); color: #fff; transform: rotate(-45deg); }
+    .ba-note { margin-top: 1.4rem; font-size: .78rem; color: var(--soft); max-width: 46ch; }
+
+    .ba {
+      position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10.4;
+      background: #111; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; touch-action: pan-y;
+      --pos: 50%;
+    }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba .after { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255, 255, 255, .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: var(--purple-700); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    .ba-label { position: absolute; top: 1rem; z-index: 2; padding: .35rem .8rem; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: rgba(24, 2, 36, .55); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
+    .ba-label.l { left: 1rem; background: var(--cyan); }
+    .ba-label.r { right: 1rem; }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; touch-action: pan-y; }
+
+    /* ---------- About ---------- */
+    .about { background: var(--lilac-50); }
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+    .about-media { position: relative; padding-bottom: 4rem; }
+    .about-media .main { border-radius: var(--r-lg); width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: center 40%; }
+    .about-media .sub {
+      position: absolute; right: -1.5rem; bottom: 0; width: 42%; aspect-ratio: 3 / 4; object-fit: cover;
+      border-radius: var(--r-md); border: 6px solid var(--lilac-50); box-shadow: var(--shadow);
+    }
+    .about-badge {
+      position: absolute; left: 1.5rem; bottom: 1.5rem;
+      padding: 1.1rem 1.3rem; border-radius: var(--r-md); background: var(--purple-700); color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .about-badge b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    .about-badge span { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--cyan-200); font-weight: 700; }
+    .about p.txt { margin-top: 1.2rem; color: var(--muted); }
+    .about p.txt strong { color: var(--ink); }
+    blockquote {
+      margin: 2rem 0; padding-left: 1.4rem; border-left: 2px solid var(--cyan);
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.3; color: var(--purple-900);
+    }
+    .creds { list-style: none; display: grid; gap: .8rem; }
+    .creds li { display: flex; gap: .7rem; align-items: flex-start; font-weight: 600; font-size: .95rem; }
+    .creds svg { color: var(--cyan); flex-shrink: 0; margin-top: 3px; }
+    .sign { margin-top: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .sign b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.6rem; color: var(--purple-700); line-height: 1; }
+    .sign small { color: var(--soft); font-weight: 600; font-size: .82rem; }
+
+    /* ---------- Differentials (dark) ---------- */
+    .diff { background: var(--purple-950); color: #fff; overflow: hidden; }
+    .diff::before { content: ''; position: absolute; width: 700px; height: 700px; left: -250px; top: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(126, 28, 174, .45), transparent 65%); }
+    .diff::after { content: ''; position: absolute; width: 600px; height: 600px; right: -200px; bottom: -250px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 180, 197, .22), transparent 65%); }
+    .diff .wrap { position: relative; z-index: 1; }
+    .diff .h2 { color: #fff; }
+    .diff .h2 .serif { color: var(--cyan-200); }
+    .diff .lead { color: #BBA9C9; }
+    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+    .diff-item { padding: 2.4rem 2rem 2.4rem 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .diff-item:not(:nth-child(3n+1)) { padding-left: 2rem; border-left: 1px solid rgba(255, 255, 255, .1); }
+    .diff-item .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(146, 250, 255, .1); color: var(--cyan-200); }
+    .diff-item h3 { margin-top: 1.4rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .diff-item p { margin-top: .5rem; color: #BBA9C9; font-size: .94rem; }
+    .gallery { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem; margin-top: 4rem; }
+    .gallery figure { border-radius: var(--r-md); overflow: hidden; position: relative; aspect-ratio: 4 / 3; }
+    .gallery figure:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .gallery figure:hover img { transform: scale(1.05); }
+    .gallery figcaption { position: absolute; left: .8rem; bottom: .8rem; padding: .3rem .75rem; border-radius: 999px; font-size: .76rem; font-weight: 700; background: rgba(24, 2, 36, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+    /* ---------- Testimonials ---------- */
+    .testi-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
+    .testi {
+      display: flex; flex-direction: column; padding: 1.8rem; border-radius: var(--r-md);
+      background: #fff; border: 1px solid var(--line);
+    }
+    .testi .who { margin-top: auto; padding-top: 1.4rem; }
+    .testi.hl { background: var(--purple-700); color: #fff; border-color: transparent; }
+    .testi.hl p { color: #F1E6F8; }
+    .testi.hl .who b { color: #fff; }
+    .testi.cy { background: var(--cyan-50); border-color: transparent; }
+    .testi .q { font-family: var(--serif); font-size: 3.4rem; line-height: .6; color: var(--cyan); height: 1.6rem; }
+    .testi p { color: var(--ink); font-size: .98rem; margin-top: .4rem; }
+    .testi p strong { font-weight: 700; }
+    .who { display: flex; align-items: center; gap: .8rem; margin-top: 1.4rem; }
+    .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--lilac-100); color: var(--purple-700); }
+    .testi.hl .av { background: rgba(255, 255, 255, .15); color: var(--cyan-200); }
+    .who b { display: block; font-size: .92rem; color: var(--purple-900); }
+    .who small { display: flex; align-items: center; gap: .3rem; font-size: .76rem; color: var(--soft); font-weight: 600; }
+    .testi.hl .who small { color: #CDB8DC; }
+    .who small svg { color: var(--wa); }
+
+    /* ---------- FAQ ---------- */
+    .faq { background: var(--lilac-50); }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+    .faq-aside { position: sticky; top: 120px; }
+    .faq-help { margin-top: 2.5rem; padding: 1.6rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); }
+    .faq-help b { display: block; font-size: 1.1rem; color: var(--purple-900); letter-spacing: -0.02em; }
+    .faq-help p { margin: .3rem 0 1.2rem; color: var(--muted); font-size: .92rem; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+      padding: 1.6rem 0; font-size: clamp(1.05rem, 1.6vw, 1.22rem); font-weight: 700; letter-spacing: -0.02em; color: var(--purple-900);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .pm { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); color: var(--purple-700); transition: all .4s var(--ease); }
+    details[open] summary .pm { background: var(--purple-700); color: #fff; border-color: var(--purple-700); transform: rotate(45deg); }
+    .faq-a { padding: 0 3.5rem 1.6rem 0; color: var(--muted); }
+    .faq-a strong { color: var(--ink); }
+
+    /* ---------- Final CTA ---------- */
+    .cta-card {
+      display: grid; grid-template-columns: 1fr 1fr; border-radius: 40px; overflow: hidden;
+      background: var(--purple-900); color: #fff; position: relative;
+    }
+    .cta-info { padding: clamp(2rem, 5vw, 4rem); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .cta-info::after { content: ''; position: absolute; width: 480px; height: 480px; left: -160px; bottom: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 180, 197, .4), transparent 65%); }
+    .cta-info > * { position: relative; z-index: 1; }
+    .cta-info h2 { margin-top: 1rem; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -0.04em; }
+    .cta-info h2 .serif { color: var(--cyan-200); }
+    .cta-info > p { margin-top: 1rem; color: #D5C3E3; max-width: 44ch; }
+    .contacts { margin-top: auto; padding-top: 2.5rem; display: grid; gap: 1rem; }
+    .contact { display: flex; gap: .9rem; align-items: center; font-size: .95rem; }
+    .contact .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .1); color: var(--cyan-200); flex-shrink: 0; }
+    .contact small { display: block; color: #BBA9C9; font-size: .78rem; font-weight: 600; }
+    .cta-form { background: #fff; color: var(--ink); margin: .75rem; border-radius: 32px; padding: clamp(1.8rem, 4vw, 3rem); }
+    .cta-form h3 { font-size: 1.6rem; letter-spacing: -0.03em; color: var(--purple-900); }
+    .cta-form > p { color: var(--muted); font-size: .92rem; margin: .3rem 0 1.6rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: .8rem; font-weight: 700; color: var(--purple-900); margin-bottom: .4rem; }
+    .field input, .field select, .field textarea {
+      width: 100%; height: 52px; padding: 0 1.1rem; border-radius: 14px;
+      border: 1.5px solid #E7E1EC; background: var(--lilac-50); outline: none; font-size: .95rem;
+      transition: border-color .3s, box-shadow .3s, background .3s;
+    }
+    .field textarea { height: 92px; padding-top: .85rem; resize: vertical; }
+    .field select { appearance: none; -webkit-appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2356087E' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.1rem center; padding-right: 2.6rem; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--purple-700); background: #fff; box-shadow: 0 0 0 4px rgba(86, 8, 126, .1); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .cta-form .btn { width: 100%; margin-top: .4rem; }
+    .secure { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .9rem; font-size: .78rem; color: var(--soft); font-weight: 600; }
+
+    .map { margin-top: 1rem; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); height: 360px; }
+    .map iframe { width: 100%; height: 100%; border: 0; display: block; filter: saturate(.85); }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--purple-950); color: #fff; padding: 5rem 0 2rem; margin-top: clamp(5rem, 10vw, 8rem); }
+    .foot-big { font-size: clamp(2.4rem, 7vw, 6rem); font-weight: 800; letter-spacing: -0.05em; line-height: .95; }
+    .foot-big .serif { color: var(--cyan-200); font-weight: 400; }
+    .foot-top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 2.5rem; padding: 3.5rem 0; }
+    .foot-grid img { height: 44px; width: auto; }
+    .foot-grid p { margin-top: 1.2rem; color: #A898B5; font-size: .9rem; max-width: 34ch; }
+    .foot-grid h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--cyan-200); margin-bottom: 1.2rem; }
+    .foot-grid ul { list-style: none; display: grid; gap: .7rem; }
+    .foot-grid li, .foot-grid li a { color: #CDBEDA; font-size: .92rem; transition: color .3s; }
+    .foot-grid li a:hover { color: #fff; }
+    .foot-grid li small { display: block; color: #8C7B9A; font-size: .76rem; font-weight: 600; }
+    .foot-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.8rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .82rem; color: #8C7B9A; }
+
+    .foot-bottom { padding-right: 80px; }
+    @media (max-width: 760px) { .foot-bottom { padding-right: 0; padding-bottom: 64px; flex-direction: column; gap: .5rem; } }
+    .foot-bottom .credit { color: var(--cyan-200); font-weight: 700; transition: color .3s; }
+    .foot-bottom .credit:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Floating WA ---------- */
+    .wa-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--wa); color: #fff; box-shadow: 0 14px 30px -8px rgba(37, 211, 102, .7);
+      transition: transform .4s var(--ease);
+    }
+    .wa-float:hover { transform: scale(1.08) rotate(-6deg); }
+    .wa-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--wa); z-index: -1; animation: ping 2.4s cubic-bezier(0, 0, .2, 1) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(1.6); opacity: 0; } }
+
+    /* ---------- Reveal ---------- */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal[data-d="1"] { transition-delay: .08s; }
+    .js .reveal[data-d="2"] { transition-delay: .16s; }
+    .js .reveal[data-d="3"] { transition-delay: .24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-visual { min-height: 520px; max-width: 520px; width: 100%; margin: 0 auto; }
+      .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "imp est" "imp orto" "cir prev" "fam fam"; }
+      .card-est { flex-direction: column; }
+      .card-est .pic { flex-basis: 200px; min-height: 200px; }
+      .pain-grid, .ba-grid, .about-grid, .faq-grid, .cta-card { grid-template-columns: 1fr; }
+      .pain-sticky, .faq-aside { position: static; }
+      .about-media { max-width: 620px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .testi-cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav { top: 10px; }
+      .nav-inner { height: 62px; padding-left: 1.1rem; }
+      .nav-logo img { height: 32px; }
+      .nav .btn-desk { display: none; }
+      .menu-btn { display: grid; }
+      .hero { padding-top: 110px; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-trust { gap: .8rem 1.2rem; }
+      .hero-visual { min-height: 440px; }
+      .hero-panel { border-radius: 200px 200px 0 0; }
+      .hero-photo { width: 82%; }
+      .float { padding: .55rem .8rem .55rem .55rem; border-radius: 14px; }
+      .float-ic { width: 34px; height: 34px; border-radius: 10px; }
+      .float strong { font-size: .8rem; }
+      .float small { font-size: .68rem; }
+      .float-1 { left: 0; top: 30%; }
+      .float-2 { right: 0; bottom: 10%; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 1.8rem 1rem; border-left: 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+      .stat:nth-child(-n+2) { border-top: 0; }
+      .stat:nth-child(odd) { padding-left: 0; }
+      .stat:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, .08); }
+      .pain-item { grid-template-columns: 48px 1fr; gap: 1rem; padding: 1.8rem 0; }
+      .pain-num { font-size: 2rem; }
+      .bento { grid-template-columns: 1fr; grid-template-areas: "imp" "est" "orto" "cir" "prev" "fam"; }
+      .card-imp { min-height: 440px; }
+      .card-fam { flex-direction: column; }
+      .card-fam .pic { flex-basis: 200px; min-height: 200px; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .diff-item, .diff-item:not(:nth-child(3n+1)) { padding: 1.8rem 0; border-left: 0; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery figure:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+      .testi-cols { grid-template-columns: 1fr; }
+      .about-media .sub { right: 0; width: 40%; }
+      .about-badge { left: 1rem; bottom: 5rem; padding: .8rem 1rem; }
+      .about-badge b { font-size: 1.5rem; }
+      .faq-a { padding-right: 0; }
+      .row2 { grid-template-columns: 1fr; gap: 0; }
+      .cta-card { border-radius: 28px; }
+      .cta-form { border-radius: 22px; margin: .5rem; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-inner">
+        <a href="#inicio" class="nav-logo" aria-label="VDutra Odontologia — início">
+          <img src="images/logo.webp" alt="VDutra Odontologia" width="133" height="38">
+        </a>
+        <ul class="nav-links">
+          <li><a href="#tratamentos">Tratamentos</a></li>
+          <li><a href="#resultados">Antes e depois</a></li>
+          <li><a href="#sobre">Dra. Bianca</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+        <a href="#agendar" class="btn btn-primary btn-desk">Agendar avaliação
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+      <div class="mobile-panel" id="mobilePanel">
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#resultados">Antes e depois</a>
+        <a href="#sobre">Dra. Bianca</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#agendar" class="btn btn-primary">Agendar avaliação</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="chip reveal">
+            <span class="chip-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span>
+            Odontologia humanizada em Franca/SP
+          </span>
+
+          <h1 class="reveal" data-d="1">Você merece sorrir <span class="serif">sem medo</span><span class="cy">.</span></h1>
+
+          <p class="sub reveal" data-d="2">
+            Tecnologia de ponta, acolhimento genuíno e anestesia indolor para <strong>devolver a segurança do seu sorriso</strong> — de forma rápida, confortável e definitiva.
+          </p>
+
+          <div class="hero-ctas reveal" data-d="3">
+            <a href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20VDutra%20Odontologia." target="_blank" rel="noopener" class="btn btn-primary">
+              Agendar pelo WhatsApp
+              <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a href="#tratamentos" class="btn btn-ghost">Ver tratamentos</a>
+          </div>
+
+          <div class="hero-trust reveal" data-d="3">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Tratamento sem dor</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Tecnologia 3D guiada</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Pagamento facilitado</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-d="1">
+          <div class="hero-panel" aria-hidden="true"></div>
+          <img class="hero-photo" src="images/bianca-hero.webp" alt="Dra. Bianca Dutra Velloni, cirurgiã-dentista e implantodontista" width="821" height="1400" fetchpriority="high">
+
+          <div class="float float-1">
+            <div class="float-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><strong>Dra. Bianca Dutra</strong><small>CRO-SP 142183</small></div>
+          </div>
+          <div class="float float-2">
+            <div class="float-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
+            <div><strong>Nota 4,9 <span class="stars">★★★★★</span></strong><small>98% de pacientes satisfeitos</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats" aria-label="Números da clínica">
+      <div class="wrap stats-grid">
+        <div class="stat"><b>+500</b><span>Sorrisos transformados</span></div>
+        <div class="stat"><b>4<em>+</em></b><span>Anos de experiência clínica</span></div>
+        <div class="stat"><b>98<em>%</em></b><span>Satisfação dos pacientes</span></div>
+        <div class="stat"><b>12<em>x</em></b><span>Parcelamento no cartão</span></div>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Implantes guiados</span><span>atendimento sem dor</span><span>Lentes &amp; facetas</span><span>alinhadores invisíveis</span><span>Clareamento a laser</span><span>no centro de Franca</span>
+        <span>Implantes guiados</span><span>atendimento sem dor</span><span>Lentes &amp; facetas</span><span>alinhadores invisíveis</span><span>Clareamento a laser</span><span>no centro de Franca</span>
+      </div>
+    </div>
+
+    <!-- ================= DORES ================= -->
+    <section class="pad" id="dores">
+      <div class="wrap pain-grid">
+        <div class="pain-sticky">
+          <span class="eyebrow reveal">Cuidado &amp; compreensão</span>
+          <h2 class="h2 reveal" data-d="1">O que te impede de sorrir com <span class="serif">liberdade</span> hoje?</h2>
+          <p class="lead reveal" data-d="2">Visitar o dentista pode gerar ansiedade. Por isso construímos uma clínica onde você é ouvida com carinho antes de qualquer procedimento.</p>
+          <figure class="pain-photo reveal" data-d="2">
+            <img src="images/atendimento.webp" alt="Dra. Bianca atendendo uma paciente com cuidado" loading="lazy" width="667" height="1000">
+            <figcaption>Cada consulta começa com uma conversa — no seu ritmo.</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <ol class="pain-list">
+            <li class="pain-item reveal">
+              <span class="pain-num">01</span>
+              <div>
+                <h3>Medo de sentir dor</h3>
+                <p>Traumas do passado não precisam se repetir. Usamos anestesia computadorizada e técnicas modernas e indolores para que sua consulta seja tranquila do início ao fim.</p>
+              </div>
+            </li>
+            <li class="pain-item reveal">
+              <span class="pain-num">02</span>
+              <div>
+                <h3>Vergonha do sorriso</h3>
+                <p>Evita fotos, esconde a boca ao rir ou sente que seus dentes não refletem quem você é? Nossos tratamentos restauram a harmonia natural do seu rosto com discrição.</p>
+              </div>
+            </li>
+            <li class="pain-item reveal">
+              <span class="pain-num">03</span>
+              <div>
+                <h3>Insegurança com custos</h3>
+                <p>Planejamento transparente, sem surpresas no meio do caminho. Explicamos cada etapa e facilitamos o pagamento no cartão ou boleto para viabilizar seu sonho.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="solution reveal">
+            <h3>Na VDutra, entendemos <span class="serif">cada uma</span> dessas dores.</h3>
+            <p>Criamos uma experiência única em Franca/SP: cuidamos de pessoas de verdade, não apenas de dentes.</p>
+            <div class="tags"><span>Empatia total</span><span>Tecnologia 3D</span><span>Resultados naturais</span></div>
+            <a href="#agendar" class="btn btn-white">Quero voltar a sorrir
+              <span class="arrow" style="background: var(--lilac-100);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRATAMENTOS ================= -->
+    <section class="services pad" id="tratamentos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow reveal">Tratamentos completos</span>
+            <h2 class="h2 reveal" data-d="1">Cada sorriso cuidado<br>como se fosse <span class="serif">único</span></h2>
+          </div>
+          <p class="lead reveal" data-d="2" style="max-width: 42ch;">Todas as especialidades em um só lugar, no centro de Franca/SP, com uma equipe dedicada à sua saúde e bem-estar.</p>
+        </div>
+
+        <div class="bento">
+          <a class="card card-imp reveal" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Implantes%20Dent%C3%A1rios." target="_blank" rel="noopener">
+            <img src="images/planejamento.webp" alt="Planejamento digital de implante em tablet" loading="lazy" width="667" height="1000">
+            <span class="badge">Especialidade da casa</span>
+            <h3>Implantes dentários guiados</h3>
+            <p>Mastigação e sorriso naturais de volta, com planejamento 3D e cirurgia guiada por computador — cicatrização rápida e segura.</p>
+            <span class="card-link">Consultar sobre implantes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="card card-split card-est reveal" data-d="1" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Odontologia%20Est%C3%A9tica." target="_blank" rel="noopener">
+            <div class="txt">
+              <div class="card-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.4 7.5 20 9 13.6 4 10l6.1-1.2z"/></svg></div>
+              <h3>Estética dental &amp; lentes</h3>
+              <p>Clareamento a laser, facetas em resina e lentes de porcelana para o sorriso dos seus sonhos — com resultado natural.</p>
+              <span class="card-link">Consultar sobre estética <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="pic"><img src="images/sorriso.webp" alt="Sorriso com dentes brancos após tratamento estético" loading="lazy" width="1082" height="828"></div>
+          </a>
+
+          <a class="card card-orto reveal" data-d="1" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Ortodontia." target="_blank" rel="noopener">
+            <div class="card-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><rect x="5" y="8" width="4" height="8" rx="1.5"/><rect x="15" y="8" width="4" height="8" rx="1.5"/></svg></div>
+            <h3>Ortodontia moderna</h3>
+            <p>Aparelhos discretos e alinhadores invisíveis com máximo conforto.</p>
+            <span class="card-link">Saber mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="card card-cir reveal" data-d="2" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20Cirurgia%20e%20Siso." target="_blank" rel="noopener">
+            <div class="card-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5.5C10 3 6 3.5 5 6.5c-1 3 .5 6 1.5 9 .6 1.8 1 4.5 2.5 4.5s1.5-3 3-3 1.5 3 3 3 1.9-2.7 2.5-4.5c1-3 2.5-6 1.5-9-1-3-5-3.5-7-1z"/></svg></div>
+            <h3>Cirurgias &amp; siso</h3>
+            <p>Extrações e enxertos com precisão e pós-operatório controlado.</p>
+            <span class="card-link">Saber mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="card card-prev reveal" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20Limpeza%20e%20Preven%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <div class="card-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3>Prevenção</h3>
+            <p>Profilaxia, raspagem de tártaro e diagnóstico precoce para evitar dores inesperadas.</p>
+            <span class="card-link">Agendar limpeza <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+
+          <a class="card card-split card-fam reveal" data-d="1" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20familiar." target="_blank" rel="noopener">
+            <div class="txt">
+              <div class="card-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <h3>Para todas as idades</h3>
+              <p>Odontopediatria acolhedora e odontogeriatria dedicada, respeitando o ritmo de cada fase da vida.</p>
+              <span class="card-link">Atendimento familiar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="pic"><img src="images/consultorio.webp" alt="Consultório moderno e climatizado da VDutra" loading="lazy" width="1200" height="1080"></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANTES E DEPOIS ================= -->
+    <section class="pad" id="resultados">
+      <div class="wrap ba-grid">
+        <div>
+          <span class="eyebrow reveal">Resultados reais</span>
+          <h2 class="h2 reveal" data-d="1">De volta ao espelho <span class="serif">e ao sorriso</span></h2>
+          <p class="lead reveal" data-d="2">Cada caso conta uma história de reconexão com a própria autoestima. Arraste para comparar.</p>
+
+          <div class="ba-tabs reveal" data-d="3" role="tablist">
+            <button class="ba-tab active" data-case="implante" role="tab" aria-selected="true">
+              <span>Implante completo<small>Reabilitação da mastigação</small></span>
+              <span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+            <button class="ba-tab" data-case="estetica" role="tab" aria-selected="false">
+              <span>Odontologia estética<small>Harmonia e forma</small></span>
+              <span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+            <button class="ba-tab" data-case="clareamento" role="tab" aria-selected="false">
+              <span>Clareamento dental<small>Tons mais claros, sem sensibilidade</small></span>
+              <span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+          </div>
+          <p class="ba-note">* Casos clínicos reais atendidos na VDutra. Conforme normas do CFO, resultados variam conforme as condições de cada paciente após avaliação clínica.</p>
+        </div>
+
+        <div class="ba reveal" data-d="1" id="ba">
+          <img src="images/implante-antes.webp" alt="Antes do tratamento" id="baBefore" draggable="false">
+          <img src="images/implante-depois.webp" alt="Depois do tratamento" class="after" id="baAfter" draggable="false">
+          <span class="ba-label l">Depois</span>
+          <span class="ba-label r">Antes</span>
+          <div class="ba-line"><div class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+          <input type="range" min="0" max="100" value="50" step="0.1" id="baRange" aria-label="Arraste para comparar antes e depois">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="about pad" id="sobre">
+      <div class="wrap about-grid">
+        <div class="about-media reveal">
+          <img class="main" src="images/fachada-socios.webp" alt="Dra. Bianca Dutra e Marcos Dutra em frente à VDutra Odontologia" loading="lazy" width="1600" height="1067">
+          <img class="sub" src="images/bianca-clinica.webp" alt="Dra. Bianca na recepção da clínica" loading="lazy" width="1400" height="912" style="object-position: 30% center;">
+          <div class="about-badge"><b>4+ anos</b><span>de excelência</span></div>
+        </div>
+
+        <div>
+          <span class="eyebrow reveal">Nossa história</span>
+          <h2 class="h2 reveal" data-d="1">Um sonho de família que virou <span class="serif">referência</span></h2>
+          <p class="txt reveal" data-d="2">A <strong>VDutra Odontologia</strong> nasceu do desejo sincero de resgatar vidas através do sorriso. Sempre acreditei que a saúde bucal vai muito além da técnica: ela devolve dignidade, segurança e qualidade de vida.</p>
+          <p class="txt reveal" data-d="2">Ao lado do meu pai e sócio, <strong>Marcos Dutra</strong>, construímos uma clínica fundamentada no respeito e na inovação — unindo carinho, tecnologia e excelência clínica.</p>
+
+          <blockquote class="reveal">“Aqui, cada sorriso é cuidado com o mesmo zelo que dedicaríamos a alguém da nossa própria família.”</blockquote>
+
+          <ul class="creds reveal">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span>Cirurgiã-dentista &amp; implantodontista · CRO-SP 142183</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span>Planejamento digital e cirurgias guiadas por computador</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span>Consultórios privativos e climatizados no centro de Franca</span></li>
+          </ul>
+
+          <div class="sign reveal">
+            <div><b>Dra. Bianca Dutra Velloni</b><small>Fundadora · VDutra Odontologia</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIFERENCIAIS ================= -->
+    <section class="diff pad">
+      <div class="wrap">
+        <span class="eyebrow light reveal">Muito além do tratamento</span>
+        <h2 class="h2 reveal" data-d="1">Uma experiência de <span class="serif">cuidado completo</span></h2>
+        <p class="lead reveal" data-d="2">Pensamos em cada detalhe para que sua visita seja agradável, do primeiro “olá” à conclusão do tratamento.</p>
+
+        <div class="diff-grid">
+          <div class="diff-item reveal">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <h3>Horários flexíveis</h3>
+            <p>Agendamentos que se encaixam na sua rotina, com pontualidade rigorosa.</p>
+          </div>
+          <div class="diff-item reveal" data-d="1">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+            <h3>Tecnologia de ponta</h3>
+            <p>Planejamento digital 3D, precisão milimétrica e anestesia sem dor.</p>
+          </div>
+          <div class="diff-item reveal" data-d="2">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <h3>Localização central</h3>
+            <p>Av. Major Nicácio, no coração de Franca, com acessibilidade total.</p>
+          </div>
+          <div class="diff-item reveal">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <h3>Atendimento humanizado</h3>
+            <p>Você nunca será um número. Conversamos com calma e respeitamos seu ritmo.</p>
+          </div>
+          <div class="diff-item reveal" data-d="1">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+            <h3>Todas as especialidades</h3>
+            <p>Tudo o que seu sorriso precisa em um único endereço.</p>
+          </div>
+          <div class="diff-item reveal" data-d="2">
+            <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+            <h3>Pagamento facilitado</h3>
+            <p>Até 12x no cartão, Pix ou boleto — planos sob medida para você.</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="reveal"><img src="images/recepcao.webp" alt="Recepção da VDutra Odontologia" loading="lazy" width="1400" height="934"><figcaption>Recepção</figcaption></figure>
+          <figure class="reveal" data-d="1"><img src="images/consultorio.webp" alt="Consultório odontológico" loading="lazy" width="1200" height="1080"><figcaption>Consultório</figcaption></figure>
+          <figure class="reveal" data-d="2"><img src="images/bianca-fachada.webp" alt="Dra. Bianca na entrada da clínica" loading="lazy" width="667" height="1000" style="object-position: center 25%;"><figcaption>Fachada</figcaption></figure>
+          <figure class="reveal" data-d="1"><img src="images/recepcao-2.webp" alt="Espaço de espera da clínica" loading="lazy" width="1400" height="788"><figcaption>Espera</figcaption></figure>
+          <figure class="reveal" data-d="2"><img src="images/planejamento.webp" alt="Planejamento digital" loading="lazy" width="667" height="1000" style="object-position: center 60%;"><figcaption>Planejamento digital</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEPOIMENTOS ================= -->
+    <section class="pad" id="depoimentos">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: 0;">
+          <div>
+            <span class="eyebrow reveal">Depoimentos reais</span>
+            <h2 class="h2 reveal" data-d="1">Histórias de quem<br><span class="serif">voltou a sorrir</span></h2>
+          </div>
+          <p class="lead reveal" data-d="2" style="max-width: 40ch;">A confiança dos pacientes é nossa maior conquista. Mensagens reais recebidas no WhatsApp.</p>
+        </div>
+
+        <div class="testi-cols">
+          <div class="testi reveal">
+            <div class="q">“</div>
+            <p>Queria agradecer o atendimento das retiradas dos meus dois sisos inferiores. Foi uma cirurgia muito tranquila e rápida, e <strong>não senti dor em momento nenhum!</strong> Agora quero marcar o clareamento.</p>
+            <div class="who"><div class="av">P</div><div><b>Paciente VDutra</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+          <div class="testi hl reveal" data-d="1">
+            <div class="q">“</div>
+            <p>Dra. Bianca, só agradecimento! Atendimento excepcional — o medo de tirar os sisos sumiu graças à confiança que você me passou. <strong>Sem dor e super rápido</strong>, indico de olhos fechados! ❤️</p>
+            <div class="who"><div class="av">M</div><div><b>Mariana S.</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+          <div class="testi reveal" data-d="2">
+            <div class="q">“</div>
+            <p>Foi muito bom, desde o atendimento até a cirurgia. Mesmo sendo os 4 sisos de uma vez, a Bianca foi impecável, super delicada e me encorajou muito. <strong>O pós-operatório também deu tudo certo</strong>, cicatrizou muito rápido!</p>
+            <div class="who"><div class="av">L</div><div><b>Lucas F.</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+          <div class="testi cy reveal">
+            <div class="q">“</div>
+            <p>Quero agradecer por todo profissionalismo e dedicação no atendimento e no pós! Amei ter feito a gengivoplastia com você — tinha muito receio, mas você me passou total segurança. <strong>O resultado foi incrível!</strong></p>
+            <div class="who"><div class="av">C</div><div><b>Camila R.</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+          <div class="testi reveal" data-d="1">
+            <div class="q">“</div>
+            <p>Fiz o canal de um dente que me incomodava há muito tempo. Procedimento sem dor e com acabamento perfeito. Muito bem executado pela Dra. Bianca, fiquei muito satisfeito!</p>
+            <div class="who"><div class="av">R</div><div><b>Roberto M.</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+          <div class="testi reveal" data-d="2">
+            <div class="q">“</div>
+            <p>A atenção e o carinho da clínica são impressionantes. Fiz meus implantes e <strong>voltei a mastigar com firmeza</strong> como não fazia há anos. Só tenho a agradecer a toda a equipe!</p>
+            <div class="who"><div class="av">G</div><div><b>Geraldo V.</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg>via WhatsApp</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq pad" id="duvidas">
+      <div class="wrap faq-grid">
+        <div class="faq-aside">
+          <span class="eyebrow reveal">Tire suas dúvidas</span>
+          <h2 class="h2 reveal" data-d="1">Perguntas <span class="serif">frequentes</span></h2>
+          <p class="lead reveal" data-d="2">Respostas claras para as dúvidas mais comuns de quem procura a clínica.</p>
+          <div class="faq-help reveal" data-d="3">
+            <b>Ainda ficou alguma dúvida?</b>
+            <p>Fale direto com a nossa equipe — respondemos rapidinho.</p>
+            <a href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20tratamentos." target="_blank" rel="noopener" class="btn btn-wa" style="width: 100%;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-list reveal" data-d="1">
+          <details open>
+            <summary>O tratamento com implante dentário dói?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a"><strong>Não!</strong> Todo o procedimento é feito sob anestesia local eficaz e com planejamento computadorizado. Nossos pacientes relatam que a colocação do implante é surpreendentemente tranquila — mais simples que uma extração comum. Também prescrevemos medicação preventiva para um pós-operatório sem dor.</div>
+          </details>
+          <details>
+            <summary>Quais formas de pagamento a clínica oferece?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a">Parcelamento no cartão em até 12x, Pix com descontos pontuais e opções no boleto mediante análise de crédito. Nosso objetivo é viabilizar o seu sorriso.</div>
+          </details>
+          <details>
+            <summary>Como funciona a consulta de avaliação?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a">A Dra. Bianca conversa com você para entender seus desejos e receios, faz um exame clínico minucioso, fotos intraorais e solicita os exames de imagem necessários. Você sai com clareza total sobre prazos, etapas e valores.</div>
+          </details>
+          <details>
+            <summary>Qual a diferença entre resina e porcelana?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a">As facetas em <strong>resina</strong> são feitas no consultório, geralmente em sessão única, com menor investimento e reparos rápidos. As lentes de <strong>porcelana</strong> são ultrafinas, feitas em laboratório, não perdem o brilho e têm estabilidade de cor superior por muitos anos.</div>
+          </details>
+          <details>
+            <summary>O clareamento causa sensibilidade?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a">Usamos géis modernos com dessensibilizantes e ajustamos a concentração para cada paciente. Antes de começar, tratamos qualquer predisposição à sensibilidade — dentes claros com conforto.</div>
+          </details>
+          <details>
+            <summary>Vocês atendem urgências com dor?<span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-a">Sim! Dor aguda, fraturas ou quedas de restaurações têm prioridade na agenda. Chame no WhatsApp para receber as primeiras orientações e um encaixe rápido.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="pad" id="agendar" style="padding-bottom: 0;">
+      <div class="wrap">
+        <div class="cta-card reveal">
+          <div class="cta-info">
+            <span class="eyebrow light">Seu novo sorriso</span>
+            <h2>Começa com um <span class="serif">simples passo.</span></h2>
+            <p>Venha tomar um café com a gente no centro de Franca e descubra como a odontologia moderna pode transformar sua autoestima — com conforto e respeito.</p>
+
+            <div class="contacts">
+              <div class="contact">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><small>Endereço</small>Av. Maj. Nicácio, 2280 · Centro, Franca/SP</div>
+              </div>
+              <a class="contact" href="tel:1630307042">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+                <div><small>Telefone / WhatsApp</small>(16) 3030-7042</div>
+              </a>
+              <a class="contact" href="https://instagram.com/vdutraodontologia" target="_blank" rel="noopener">
+                <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+                <div><small>Instagram</small>@vdutraodontologia</div>
+              </a>
+            </div>
+          </div>
+
+          <form class="cta-form" id="ctaForm">
+            <h3>Solicite seu agendamento</h3>
+            <p>Preencha e continue a conversa direto no WhatsApp da clínica.</p>
+            <div class="row2">
+              <div class="field"><label for="f_name">Nome</label><input id="f_name" type="text" placeholder="Seu nome completo" required autocomplete="name"></div>
+              <div class="field"><label for="f_phone">WhatsApp</label><input id="f_phone" type="tel" placeholder="(16) 99999-9999" required autocomplete="tel"></div>
+            </div>
+            <div class="field">
+              <label for="f_treat">Tratamento de interesse</label>
+              <select id="f_treat">
+                <option>Implantes dentários</option>
+                <option>Clareamento dental</option>
+                <option>Estética &amp; lentes de contato dental</option>
+                <option>Ortodontia &amp; alinhadores</option>
+                <option>Cirurgia / extração de siso</option>
+                <option>Avaliação geral / check-up</option>
+                <option>Urgência com dor de dente</option>
+              </select>
+            </div>
+            <div class="field"><label for="f_notes">Como podemos ajudar? <span style="color: var(--soft); font-weight: 500;">(opcional)</span></label><textarea id="f_notes" placeholder="Conte um pouco do que você deseja melhorar no seu sorriso…"></textarea></div>
+            <button type="submit" class="btn btn-wa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+              Enviar pelo WhatsApp
+            </button>
+            <div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Seus dados não ficam salvos no site.</div>
+          </form>
+        </div>
+
+        <div class="map reveal">
+          <iframe title="Mapa: VDutra Odontologia, Av. Maj. Nicácio, 2280, Franca/SP" src="https://maps.google.com/maps?q=Av.%20Maj.%20Nic%C3%A1cio,%202280%20-%20Franca%20SP&t=m&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-big">Sorria sem <span class="serif">medo.</span></div>
+        <a href="#agendar" class="btn btn-white">Agendar avaliação
+          <span class="arrow" style="background: var(--lilac-100);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <div class="foot-grid">
+        <div>
+          <img src="images/logo-branca.webp" alt="VDutra Odontologia" width="154" height="44">
+          <p>Transformando sorrisos e restaurando a autoestima com tecnologia de ponta e acolhimento humanizado em Franca/SP.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#tratamentos">Tratamentos</a></li>
+            <li><a href="#resultados">Antes e depois</a></li>
+            <li><a href="#sobre">Dra. Bianca</a></li>
+            <li><a href="#duvidas">Dúvidas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tratamentos</h4>
+          <ul>
+            <li>Implantes dentários</li>
+            <li>Estética &amp; lentes</li>
+            <li>Clareamento dental</li>
+            <li>Cirurgia de siso</li>
+            <li>Alinhadores invisíveis</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><small>Endereço</small>Av. Maj. Nicácio, 2280 · Centro<br>Franca/SP · 14400-850</li>
+            <li><small>Telefone</small><a href="tel:1630307042">(16) 3030-7042</a></li>
+            <li><small>E-mail</small><a href="mailto:contato@vdutraodontologia.com.br">contato@vdutraodontologia.com.br</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 VDutra Odontologia. Todos os direitos reservados.</span>
+        <span>Responsável técnica: Dra. Bianca Dutra Velloni · CRO-SP 142183</span>
+        <span>Desenvolvido por <a href="https://filipeburini.com.br/" target="_blank" rel="noopener" class="credit">Filipe Burini</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/551630307042?text=Ol%C3%A1%2C%20venho%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Bianca." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+  </a>
+
+  <script>
+    document.documentElement.classList.add('js');
+    const WA = '551630307042';
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Mobile menu
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('#mobilePanel a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+    }));
+
+    // Before / after slider
+    const ba = document.getElementById('ba');
+    const range = document.getElementById('baRange');
+    const setPos = v => { v = Math.max(0, Math.min(100, +v)); ba.style.setProperty('--pos', v + '%'); range.value = v; };
+    range.addEventListener('input', e => setPos(e.target.value));
+    let dragging = false;
+    const fromX = x => { const r = ba.getBoundingClientRect(); setPos((x - r.left) / r.width * 100); };
+    ba.addEventListener('pointerdown', e => { dragging = true; fromX(e.clientX); });
+    window.addEventListener('pointermove', e => dragging && fromX(e.clientX));
+    window.addEventListener('pointerup', () => dragging = false);
+
+    const cases = {
+      implante:    ['images/implante-antes.webp', 'images/implante-depois.webp'],
+      estetica:    ['images/estetica-antes.webp', 'images/estetica-depois.webp'],
+      clareamento: ['images/clareamento-antes.webp', 'images/clareamento-depois.webp']
+    };
+    document.querySelectorAll('.ba-tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.ba-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      const [before, after] = cases[btn.dataset.case];
+      document.getElementById('baBefore').src = before;
+      document.getElementById('baAfter').src = after;
+      setPos(50);
+    }));
+
+    // FAQ: só um aberto por vez
+    document.querySelectorAll('.faq-list details').forEach(d => d.addEventListener('toggle', () => {
+      if (d.open) document.querySelectorAll('.faq-list details').forEach(o => { if (o !== d) o.open = false; });
+    }));
+
+    // Formulário → WhatsApp
+    document.getElementById('ctaForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('f_name').value.trim();
+      const phone = document.getElementById('f_phone').value.trim();
+      const treat = document.getElementById('f_treat').value;
+      const notes = document.getElementById('f_notes').value.trim();
+      let msg = `Olá, Dra. Bianca! Me chamo ${name} (${phone}) e gostaria de agendar uma avaliação para: ${treat}.`;
+      if (notes) msg += ` Observações: ${notes}`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
